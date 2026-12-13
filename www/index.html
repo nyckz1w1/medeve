@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Me deve até a alma</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--ok:#16a34a;--bad:#dc2626}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1a1f26;--text:#e8eaed;--muted:#9aa3ae;--line:#2a313a;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1a1f26;--text:#e8eaed;--muted:#9aa3ae;--line:#2a313a;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#1a0303;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px;min-height:100vh}
+
+main{max-width:560px;margin:0 auto}
+h1{font-size:22px;margin:8px 0 14px;color:#fff;text-shadow:0 0 12px #ff4d00,0 2px 4px rgba(0,0,0,.6)}
+#list>p{color:#ffd9b0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.total{font-size:28px;font-weight:700;color:var(--bad)}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:110px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:16px}
+button{padding:10px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;cursor:pointer}
+button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+button.ok{background:var(--ok);color:#052e12}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.name{font-weight:600;font-size:17px}
+.bal{font-size:20px;font-weight:700;color:var(--bad)}
+.bal.zero{color:var(--ok)}
+.hist{margin-top:10px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.hist div{display:flex;justify-content:space-between;padding:2px 0}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+
+#fire{position:fixed;inset:-6%;z-index:-2;pointer-events:none;background:url(fogo.jpg) center/cover no-repeat;filter:url(#heat) saturate(1.25);transform-origin:50% 100%;animation:burn 2.4s ease-in-out infinite alternate}
+@keyframes burn{0%{transform:scale(1.02,1) translateY(0);brightness:1;opacity:.92}35%{transform:scale(1,1.05) translateY(-1%);opacity:1}70%{transform:scale(1.03,1.02) translateY(.5%);opacity:.88}100%{transform:scale(1,1.06) translateY(-1.5%);opacity:1}}
+#glow{position:fixed;left:0;right:0;bottom:0;height:50vh;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 110%,rgba(255,150,0,.55),transparent 65%);mix-blend-mode:screen;animation:glow 1.3s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.4}to{opacity:1}}
+.ember{position:fixed;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px #ff6a00;z-index:-1;pointer-events:none;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(1);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-105vh) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){#fire,#glow,.ember{animation:none}.ember{display:none}}
+
+:root:root:root{--card:rgba(18,4,4,.80);--text:#ffe6d5;--muted:#e0a083;--line:#6e1a0a;--accent:#d62300;--ok:#ffc84a;--bad:#ff5a36;--bg:#1a0303}
+h1{font-family:"Metal Mania","Impact","Arial Black",system-ui,sans-serif;font-weight:400;font-size:34px;letter-spacing:1px;text-align:center;color:#ff6a1a;text-shadow:0 0 6px #ff3d00,0 0 18px #ff2a00,0 3px 6px #000;animation:hellfire 2.2s ease-in-out infinite alternate}
+@keyframes hellfire{from{text-shadow:0 0 5px #ff3d00,0 0 14px #ff2a00,0 3px 6px #000}to{text-shadow:0 0 10px #ffb300,0 0 30px #ff3d00,0 3px 6px #000}}
+.card{background:var(--card);border:1px solid #8a1f0a;box-shadow:0 0 18px rgba(255,70,0,.28),inset 0 0 22px rgba(120,10,0,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.total{font-family:"Metal Mania","Impact",system-ui,sans-serif;font-weight:400;font-size:38px;color:#ff4d2e;text-shadow:0 0 10px #ff2a00}
+.name{font-family:"Metal Mania","Impact",system-ui,sans-serif;font-weight:400;font-size:22px;letter-spacing:.5px;color:#ffd2b0}
+.bal{text-shadow:0 0 8px rgba(255,60,0,.7)}
+.bal.zero{color:#ffc84a;text-shadow:0 0 8px rgba(255,190,0,.6)}
+input{background:rgba(0,0,0,.5);border:1px solid #5a1408;color:#ffe6d5}
+input::placeholder{color:#b07a64}
+input:focus{outline:none;border-color:#ff6a1a;box-shadow:0 0 10px rgba(255,90,0,.6)}
+button{background:linear-gradient(180deg,#ff5a1f,#a30d00);color:#fff;box-shadow:0 0 10px rgba(255,60,0,.5);text-shadow:0 1px 2px #000}
+button.ok{background:linear-gradient(180deg,#ffd45a,#ff8a00);color:#2b0a00;text-shadow:none;box-shadow:0 0 10px rgba(255,170,0,.5)}
+button.ghost{background:rgba(0,0,0,.35);color:#ffb089;border:1px solid #7a1a0a;box-shadow:none}
+button:active{transform:scale(.97)}
+.hist{border-top:1px solid #6e1a0a}
+.pos{color:#ffc84a}.neg{color:#ff5a36}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
+@font-face{font-family:"Metal Mania";src:url(fonts/metal-mania.woff2) format("woff2");font-weight:400;font-display:swap}
+#login .row{margin-bottom:8px}
+#lmsg{font-size:13px;color:#ffb089;margin-top:4px;min-height:16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="heat" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="6s" values="0.008 0.02;0.012 0.032;0.008 0.02" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="fire"></div><div id="glow"></div>
+<main>
+<h1>😈 Me deve até a alma</h1>
+<div id="login" class="card" style="display:none">
+<div class="muted" style="margin-bottom:8px">Entre para ver suas almas penadas</div>
+<div class="row"><input id="em" type="email" autocomplete="username" placeholder="Seu email"></div>
+<div class="row"><input id="pw" type="password" autocomplete="current-password" placeholder="Senha (6+ caracteres)"></div>
+<div class="row"><button id="bin">Entrar</button><button class="ghost" id="bup">Criar conta</button></div>
+<div id="lmsg"></div>
+</div>
+<div id="appbox" style="display:none">
+<div id="sync" style="text-align:center;font-size:13px;color:#ffd9b0;margin:-6px 0 10px;text-shadow:0 1px 3px #000">⏳ Conectando…</div>
+<div class="card"><div class="muted">Quanto as almas penadas me devem</div><div class="total" id="total">R$ 0,00</div></div>
+<div class="card">
+<div class="row">
+<input id="n" placeholder="Nome (ex: Leo)">
+<input id="v" type="number" inputmode="decimal" placeholder="Valor (ex: 1200)">
+<button id="add">Condenar</button>
+</div>
+</div>
+<div id="list"></div>
+<div style="text-align:center;margin:10px 0"><button class="ghost" id="logout">Sair</button></div>
+</div>
+</main>
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-auth-compat.js"></script>
+<script src="firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+var people=[],armed=null,armedRm=null,exp={},col=null,unsub=null;
+function money(x){return x.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function bal(p){return p.log.reduce(function(a,l){return a+l.v},0)}
+function mkid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36)}
+function sig(a){return JSON.stringify(a.map(function(p){return[p.id,p.name,p.t,p.log.map(function(l){return[l.d,l.n,l.v]})]}))}
+function setSync(m){var el=document.getElementById("sync");el.textContent=m==="ok"?"☁️ Sincronizado entre seus aparelhos":m==="off"?"📴 Sem internet, vai sincronizar quando voltar":"⚠️ Falha ao sincronizar"}
+function push(p){if(!col)return;col.doc(p.id).set({name:p.name,log:p.log,t:p.t}).catch(function(){setSync("err")})}
+function drop(id){if(!col)return;col.doc(id).delete().catch(function(){setSync("err")})}
+function render(){
+var t=0,h="";
+people.forEach(function(p,i){
+var b=bal(p);t+=b;
+h+='<div class="card"><div class="head"><span class="name">'+esc(p.name)+'</span><span class="bal'+(b<=0?' zero':'')+'">'+(b<=0?'Pago ✓':money(b))+'</span></div>'
++'<div class="row"><input id="a'+i+'" type="number" inputmode="decimal" placeholder="Valor">'
++'<button class="ok" data-pay="'+i+'">− Pagou</button>'
++'<button class="ghost" data-more="'+i+'">+ Deve mais</button></div>'
++'<div class="hist">'+p.log.map(function(l,k){return{l:l,k:k}}).reverse().slice(0,exp[i]?p.log.length:5).map(function(o){var l=o.l,k=o.k;return'<div><span>'+esc(l.d)+' · '+esc(l.n)+'</span><span><span class="'+(l.v<0?'pos':'neg')+'">'+(l.v<0?'−':'+')+money(Math.abs(l.v))+'</span><button class="ghost" data-rm="'+i+':'+k+'" style="padding:2px 8px;margin-left:8px;font-size:12px">'+(armedRm===i+':'+k?'Apagar?':'✕')+'</button></span></div>'}).join("")+(p.log.length>5?'<button class="ghost" data-exp="'+i+'" style="width:100%;margin-top:6px">'+(exp[i]?'Ver menos':'Ver mais ('+(p.log.length-5)+')')+'</button>':'')
++'<div style="text-align:right;margin-top:6px"><button class="ghost" data-del="'+i+'">'+(armed===i?'Libertar mesmo? Toque de novo':'Libertar alma')+'</button></div></div></div>';
+});
+document.getElementById("list").innerHTML=h||'<p class="muted" style="text-align:center">Nenhuma alma ainda. Condene alguém acima.</p>';
+document.getElementById("total").textContent=money(Math.max(t,0));
+}
+function today(){return new Date().toLocaleDateString("pt-BR")}
+document.getElementById("add").onclick=function(){
+var n=document.getElementById("n").value.trim(),v=parseFloat(document.getElementById("v").value);
+if(!n||!(v>0))return;
+var np={id:mkid(),t:Date.now(),name:n,log:[{d:today(),n:"Dívida inicial",v:v}]};people.push(np);push(np);
+document.getElementById("n").value="";document.getElementById("v").value="";
+render();
+};
+document.getElementById("list").onclick=function(e){
+var d=e.target.dataset;if(!d)return;
+if(d.exp!==undefined){exp[+d.exp]=!exp[+d.exp];render();return}
+if(d.rm!==undefined){if(armedRm===d.rm){var qq=d.rm.split(":");var pp=people[+qq[0]];pp.log.splice(+qq[1],1);armedRm=null;push(pp)}else armedRm=d.rm;render();return}
+if(d.pay!==undefined||d.more!==undefined){
+var i=d.pay!==undefined?+d.pay:+d.more,el=document.getElementById("a"+i),v=parseFloat(el.value);
+if(!(v>0))return;
+if(d.pay!==undefined)people[i].log.push({d:today(),n:"Pagamento",v:-v});
+else people[i].log.push({d:today(),n:"Nova dívida",v:v});
+armed=null;push(people[i]);render();
+}else if(d.del!==undefined){
+var k=+d.del;
+if(armed===k){var gone=people.splice(k,1)[0];armed=null;drop(gone.id)}else armed=k;
+render();
+}
+};
+function show(logged){document.getElementById("login").style.display=logged?"none":"block";document.getElementById("appbox").style.display=logged?"block":"none"}
+function msg(t){document.getElementById("lmsg").textContent=t}
+function erro(e){var c=e&&e.code||"";msg(c.indexOf("wrong-password")>-1||c.indexOf("invalid-credential")>-1||c.indexOf("user-not-found")>-1?"Email ou senha errados.":c.indexOf("email-already-in-use")>-1?"Esse email já tem conta. Toque em Entrar.":c.indexOf("weak-password")>-1?"A senha precisa ter 6 ou mais caracteres.":c.indexOf("invalid-email")>-1?"Email inválido.":c.indexOf("network")>-1?"Sem internet.":(e&&e.message)||"Não deu certo.")}
+(function(){
+if(typeof firebase==="undefined"||!window.FIREBASE_CONFIG||String(FIREBASE_CONFIG.apiKey).indexOf("COLE")===0){show(false);msg("Falta colar a configuração do Firebase em firebase-config.js");return}
+firebase.initializeApp(FIREBASE_CONFIG);
+var auth=firebase.auth(),fs=firebase.firestore();
+try{fs.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
+var cred=function(){return[document.getElementById("em").value.trim(),document.getElementById("pw").value]};
+document.getElementById("bin").onclick=function(){var c=cred();msg("");auth.signInWithEmailAndPassword(c[0],c[1]).catch(erro)};
+document.getElementById("bup").onclick=function(){var c=cred();msg("");auth.createUserWithEmailAndPassword(c[0],c[1]).catch(erro)};
+document.getElementById("logout").onclick=function(){auth.signOut()};
+auth.onAuthStateChanged(function(u){
+if(unsub){unsub();unsub=null}
+if(!u){col=null;people=[];render();show(false);return}
+show(true);setSync("off");
+col=fs.collection("pessoas");
+unsub=col.onSnapshot(function(snap){
+var arr=snap.docs.map(function(d){var x=d.data()||{};return{id:d.id,name:String(x.name||""),log:x.log||[],t:x.t||0}}).sort(function(a,b){return a.t-b.t});
+setSync(snap.metadata.fromCache?"off":"ok");
+if(sig(arr)===sig(people))return;
+if(document.activeElement&&document.activeElement.tagName==="INPUT"&&document.activeElement.value)return;
+people=arr;render();
+},function(){setSync("err")});
+});
+})();
+render();
+(function(){for(var i=0;i<28;i++){var e=document.createElement("div");e.className="ember";e.style.left=(Math.random()*100)+"%";e.style.setProperty("--dx",((Math.random()-.5)*160)+"px");e.style.animationDuration=(4+Math.random()*6)+"s";e.style.animationDelay=(-Math.random()*8)+"s";var z=2+Math.random()*3;e.style.width=e.style.height=z+"px";document.body.appendChild(e)}})();
+
+</script>
+</body>
+</html>
